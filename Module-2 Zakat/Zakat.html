@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,8 +10,51 @@
 </head>
 <body>
 
-    <h1>Zakat Calculator</h1>
-    <p>Calculate your Zakat easily and accurately.</p>
+    <main class="zakat-container">
+
+        <h1>Zakat Calculator</h1>
+        <p>Calculate your Zakat easily and accurately.</p>
+                 
+        <form id="zakatForm">
+
+            <h2>Enter Your Assets</h2>
+
+            <div class="input-group">
+                <label for="cash">Cash (Rs.)</label>
+                <input type="number" id="cash" min="0" step="0.01" placeholder="Enter cash amount">
+            </div>
+
+            <div class="input-group">
+                <label for="gold">Gold Value (Rs.)</label>
+                <input type="number" id="gold" min="0" step="0.01" placeholder="Enter gold value">
+            </div>
+
+            <div class="input-group">
+                <label for="silver">Silver Value (Rs.)</label>
+                <input type="number" id="silver" min="0" step="0.01" placeholder="Enter silver value">
+            </div>
+
+            <div class="input-group">
+                <label for="savings">Savings (Rs.)</label>
+                <input type="number" id="savings" min="0" step="0.01" placeholder="Enter savings">
+            </div>
+
+            <div class="input-group">
+                <label for="debts">Debts (Rs.)</label>
+                <input type="number" id="debts" min="0" step="0.01" placeholder="Enter debts">
+            </div>
+
+            <button type="submit">Calculate Zakat</button>
+
+        </form>
+
+        <div id="result"></div>
+
+    </main>
+</body>
+</html>
+    
 
 </body>
 </html>
+
