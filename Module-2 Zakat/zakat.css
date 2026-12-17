@@ -1,0 +1,72 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 16px;
+    background: white;
+    color: black;
+    line-height: 1.5;
+}
+
+h1 { font-size: 26px; color: maroon; }
+
+label {
+    display: inline-block;
+    margin: 6px 14px 6px 0;
+}
+
+input:not([type="checkbox"]) {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px;
+    margin: 4px 0;
+    border: 1px solid wheat;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+button {
+    padding: 8px 18px;
+    margin: 14px 8px 0 0;
+    border: 1px solid maroon;
+    border-radius: 4px;
+    background: maroon;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#alertBox, [id$="Error"] { color: crimson; }
+
+input.invalid { border-color: crimson !important; }
+
+#resultBox {
+    margin-top: 20px;
+    padding: 12px;
+    border: 1px solid wheat;
+    border-radius: 4px;
+}
+
+.verdict.good { color: green; }
+.verdict.warn { color: sienna; }
+
+/* JavaScript isi class se boxes chupata hai, isay delete na karein */
+.hidden { display: none !important; }
+
+/* Calculator ke ird gird dabba */
+#zakatForm {
+    border: 2px solid maroon;
+    border-radius: 10px;
+    padding: 24px;
+    background: floralwhite;
+}
+.nisab-strip {
+    margin-top: 20px;
+    padding: 12px 18px;
+    background: floralwhite;
+    border-left: 6px solid maroon;
+    border-radius: 6px;
+    color: sienna;
+    text-align: center;
+}

@@ -1,60 +1,69 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zakat Calculator</title>
-    <link rel="stylesheet" href="css/zakat.css">
+    <link rel="stylesheet" href="zakat.css">
 </head>
 <body>
 
-    <main class="zakat-container">
+    <header>
+        <h1>Zakat<span>Tax</span>EMI</h1>
+    </header>
 
-        <h1>Zakat Calculator</h1>
-        <p>Calculate your Zakat easily and accurately.</p>
-                 
-        <form id="zakatForm">
+    <main>
+        <h2>Zakat Calculator</h2>
+        <p class="subtitle">Choose what you own, then enter its value in Rupees.</p>
 
-            <h2>Enter Your Assets</h2>
+        <form id="zakatForm" class="card">
+            <p class="step">1. What do you want to calculate zakat on?</p>
 
-            <div class="input-group">
-                <label for="cash">Cash (Rs.)</label>
-                <input type="number" id="cash" min="0" step="0.01" placeholder="Enter cash amount">
+            <div class="chips">
+                <label class="chip"><input type="checkbox" id="cashCheck"><span>Cash</span></label>
+                <label class="chip"><input 
+                    type="checkbox" id="goldCheck"><span>Gold</span></label>
+                <label class="chip"><input type="checkbox" id="silverCheck"><span>Silver</span></label>
+                <label class="chip"><input type="checkbox" id="savingsCheck"><span>Savings</span></label>
+                <label class="chip"><input type="checkbox" id="debtsCheck"><span>Debts to subtract</span></label>
             </div>
 
-            <div class="input-group">
-                <label for="gold">Gold Value (Rs.)</label>
-                <input type="number" id="gold" min="0" step="0.01" placeholder="Enter gold value">
+            <div id="inputs" class="hidden">
+                <p class="step">2. Enter the value</p>
+
+                <div class="boxes">
+                    <div id="cashBox" class="box hidden">
+                        <label for="cash">Cash in hand (Rs)</label>
+                        <input type="text" id="cash" placeholder="e.g. 100,000">
+                        <p class="error" id="cashError"></p>
+                    </div>
+
+                    <div id="goldBox" class="box hidden">
+                        <label for="gold">Value of your gold (Rs)</label>
+                        <input type="text" id="gold" placeholder="e.g. 400,000">
+                        <p class="error" id="goldError"></p>
+                    </div>
+
+                    <div id="silverBox" class="box hidden">
+                        <label for="silver">Value of your silver (Rs)</label>
+                        <input type="text" id="silver" placeholder="e.g. 50,000">
+                        <p class="error" id="silverError"></p>
+                    </div>
+
+                    <div id="savingsBox" class="box hidden">
+                        <label for="savings">Savings in bank (Rs)</label>
+                        <input type="text" id="savings" placeholder="e.g. 300,000">
+                        <p class="error" id="savingsError"></p>
+                    </div>
+
+                    <div id="debtsBox" class="box hidden">
+                        <label for="debts">Debts you must pay (Rs)</label>
+                        <input type="text" id="debts" placeholder="e.g. 50,000">
+                        <p class="error" id="debtsError"></p>
+                    </div>
+                </div>
             </div>
 
-            <div class="input-group">
-                <label for="silver">Silver Value (Rs.)</label>
-                <input type="number" id="silver" min="0" step="0.01" placeholder="Enter silver value">
-            </div>
-
-            <div class="input-group">
-                <label for="savings">Savings (Rs.)</label>
-                <input type="number" id="savings" min="0" step="0.01" placeholder="Enter savings">
-            </div>
-
-            <div class="input-group">
-                <label for="debts">Debts (Rs.)</label>
-                <input type="number" id="debts" min="0" step="0.01" placeholder="Enter debts">
-            </div>
-
-            <button type="submit">Calculate Zakat</button>
-
-        </form>
-
-        <div id="result"></div>
-
-    </main>
+           
 </body>
 </html>
-    
-
-</body>
-</html>
-
