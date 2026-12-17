@@ -36,3 +36,36 @@ button {
     font-size: 16px;
     cursor: pointer;
 }
+#alertBox, [id$="Error"] { color: crimson; }
+
+input.invalid { border-color: crimson !important; }
+
+#resultBox {
+    margin-top: 20px;
+    padding: 12px;
+    border: 1px solid wheat;
+    border-radius: 4px;
+}
+
+.verdict.good { color: green; }
+.verdict.warn { color: sienna; }
+
+/* JavaScript isi class se boxes chupata hai, isay delete na karein */
+.hidden { display: none !important; }
+
+/* Calculator ke ird gird dabba */
+#zakatForm {
+    border: 2px solid maroon;
+    border-radius: 10px;
+    padding: 24px;
+    background: floralwhite;
+}
+.nisab-strip {
+    margin-top: 20px;
+    padding: 12px 18px;
+    background: floralwhite;
+    border-left: 6px solid maroon;
+    border-radius: 6px;
+    color: sienna;
+    text-align: center;
+}
