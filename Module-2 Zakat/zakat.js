@@ -38,3 +38,48 @@ function showHideBoxes() {
         const item = items[i];
         const checkbox = document.getElementById(item + "Check");
         const box = document.getElementById(item + "Box");
+        if (checkbox.checked) {
+            box.classList.remove("hidden");
+            anyChecked = true;
+        } else {
+            box.classList.add("hidden");
+            document.getElementById(item).value = "";
+            clearError(item);
+        }
+    }
+
+    if (anyChecked) {
+        inputsBox.classList.remove("hidden");
+    } else {
+        inputsBox.classList.add("hidden");
+    }
+
+    alertBox.classList.add("hidden");
+    resultBox.classList.add("hidden");
+}
+
+function getNumber(item) {
+    const input = document.getElementById(item);
+    const error = document.getElementById(item + "Error");
+    const text = input.value.trim().replace(/,/g, "");
+    let message = "";
+
+    if (text === "") {
+        message = names[item] + " cannot be empty.";
+    } else if (isNaN(text)) {
+        message = names[item] + " must be a number, for example 250000.";
+    } else if (Number(text) < 0) {
+        message = names[item] + " cannot be negative.";
+    } else if (Number(text) > 10000000000000) {
+        message = names[item] + " is too large.";
+    }
+
+    if (message !== "") {
+        error.textContent = message;
+        input.classList.add("invalid");
+        return -1;
+    }
+
+    clearError(item);
+    return Number(text);
+}
