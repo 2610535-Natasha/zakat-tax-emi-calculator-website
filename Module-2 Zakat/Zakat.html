@@ -63,7 +63,46 @@
                     </div>
                 </div>
             </div>
+<p id="alertBox" class="alert hidden"></p>
 
+            <div class="buttons">
+                <button type="submit" class="btn">Calculate Zakat</button>
+                <button type="button" class="btn secondary" id="clearBtn">Clear</button>
+            </div>
+        </form>
+
+        <div id="resultBox" class="card hidden">
+            <h3>Your Result</h3>
+
+            <div class="stats">
+                <div class="stat main">
+                    <div class="label">Zakat to pay (approx.)</div>
+                    <div class="value" id="zakatText"></div>
+                </div>
+                <div class="stat">
+                    <div class="label" id="wealthLabel">Your wealth</div>
+                    <div class="value" id="wealthText"></div>
+                </div>
+                <div class="stat">
+                    <div class="label">Nisab</div>
+                    <div class="value" id="nisabText"></div>
+                </div>
+            </div>
+
+            <p id="verdict" class="verdict"></p>
+        </div>
+
+        <p class="nisab-strip">
+    <strong>Nisab:</strong> Rs 503,529 (52.5 tola silver)
+    | <strong>Date:</strong> 17 February 2026
+    | <em>Results are estimates only.</em>
+       </p>
+
+
+
+    </main>
+
+    <script src="zakat.js"></script
            
 </body>
 </html>
