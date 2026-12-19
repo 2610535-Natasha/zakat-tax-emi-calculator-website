@@ -1,0 +1,138 @@
+/* ==========================================================
+   style.css - shared stylesheet (Member 1)
+   Theme: maroon, wheat and cream (same as the calculator pages)
+   Used by: index.html, zakat.html, tax.html, emi.html
+   ========================================================== */
+
+:root {
+  --maroon: #800020;
+  --maroon-dark: #5c0018;
+  --brown: #8b4513;
+  --wheat: #f5deb3;
+  --tan: #d2b48c;
+  --antique: #faebd7;
+  --cream: #fffaf0;
+  --page: #fbf4ea;
+  --text: #3b2a24;
+  --gold: #c9a227;
+  --border: #e6d3b8;
+  --error: #c0182d;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--page);
+  line-height: 1.6;
+}
+
+a { color: var(--maroon); }
+.container { width: 92%; max-width: 1000px; margin: 0 auto; }
+.center { text-align: center; }
+.small { font-size: 0.85rem; opacity: 0.85; }
+.hidden { display: none !important; }   /* used by zakat.js - do not delete */
+
+/* ---------- Navigation bar ---------- */
+.site-header { background: var(--maroon-dark); position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.navbar {
+  max-width: 1000px; margin: 0 auto; padding: 0.8rem 4%;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+}
+.logo { color: #fff; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+.logo span { color: var(--gold); }
+.nav-links { list-style: none; display: flex; gap: 0.3rem; }
+.nav-links a { color: #fff; text-decoration: none; padding: 0.5rem 1rem; border-radius: 6px; display: block; }
+.nav-links a:hover { background: var(--maroon); }
+.nav-links a.active { background: var(--wheat); color: var(--maroon-dark); font-weight: 600; }
+.menu-toggle { display: none; }
+.menu-icon { display: none; color: #fff; font-size: 1.8rem; cursor: pointer; }
+
+/* ---------- Hero (home) ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+  color: #fff; text-align: center; padding: 4.5rem 0;
+}
+.hero h1 { font-size: 2.3rem; margin-bottom: 0.8rem; }
+.hero p { max-width: 600px; margin: 0 auto 1.6rem; font-size: 1.1rem; color: var(--wheat); }
+
+/* ---------- Page title band (other pages) ---------- */
+.page-title {
+  background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+  color: #fff; text-align: center; padding: 2.2rem 0;
+}
+.page-title h1 { font-size: 2rem; }
+.page-title p { color: var(--wheat); margin-top: 0.3rem; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block; background: var(--maroon); color: #fff;
+  border: 2px solid var(--maroon); padding: 0.7rem 1.6rem; border-radius: 6px;
+  font-size: 1rem; font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: background .2s;
+}
+.btn:hover { background: var(--maroon-dark); border-color: var(--maroon-dark); }
+.hero .btn { background: var(--wheat); color: var(--maroon-dark); border-color: var(--wheat); }
+.hero .btn:hover { background: #fff; border-color: #fff; }
+.btn-outline { background: transparent; color: var(--maroon); }
+.btn-outline:hover { background: var(--maroon); color: #fff; }
+
+/* ---------- Sections ---------- */
+.section { padding: 3rem 0; }
+.section-alt { background: var(--antique); }
+.section-title { text-align: center; color: var(--maroon); margin-bottom: 1.5rem; }
+
+/* ---------- Home cards ---------- */
+.home-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+.home-card {
+  background: var(--cream); border: 1px solid var(--border); border-top: 5px solid var(--maroon);
+  border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem;
+  box-shadow: 0 3px 8px rgba(92,0,24,.08);
+}
+.home-card h3 { color: var(--maroon); }
+.home-card p { flex: 1; }
+.home-card .btn { align-self: flex-start; }
+.home-icon {
+  width: 46px; height: 46px; border-radius: 50%; background: var(--wheat); color: var(--maroon);
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem;
+}
+
+/* ---------- Info boxes ---------- */
+.info-box { background: var(--cream); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.5rem; margin-top: 1.2rem; }
+.info-box h3 { color: var(--maroon); margin-bottom: 0.5rem; }
+.info-box p { margin-top: 0.3rem; }
+
+.steps { max-width: 600px; margin: 0 auto; padding-left: 1.5rem; }
+.steps li { margin-bottom: 0.6rem; }
+
+.disclaimer { background: #fff3d6; border-left: 5px solid var(--gold); padding: 1rem 1.2rem; margin: 0 0 3rem; border-radius: 6px; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--maroon-dark); color: #fff; text-align: center; padding: 1.5rem 0; margin-top: 3rem; }
+.site-footer p { margin: 0.2rem 0; }
+
+/* ---------- Tables (slabs table + amortisation table) ---------- */
+.table-wrapper { overflow-x: auto; margin-top: 0.8rem; }
+.data-table, #amortisation-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.data-table th, .data-table td, #amortisation-table th, #amortisation-table td {
+  border: 1px solid var(--tan); padding: 0.6rem 0.8rem; text-align: center;
+}
+.data-table th, #amortisation-table th { background: var(--maroon); color: #fff; }
+.data-table tbody tr:nth-child(even), #amortisation-table tbody tr:nth-child(even) { background: var(--antique); }
+.data-table tbody tr:hover, #amortisation-table tbody tr:hover { background: var(--wheat); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 700px) {
+  .menu-icon { display: block; }
+  .nav-links { display: none; flex-direction: column; width: 100%; margin-top: 0.6rem; }
+  .menu-toggle:checked ~ .nav-links { display: flex; }
+  .hero h1 { font-size: 1.7rem; }
+  .page-title h1 { font-size: 1.6rem; }
+}
+
+/* Sign-up link in the home hero */
+.hero .hero-signup { margin-left: .5rem; background: transparent; color: #fff; border-color: var(--wheat); }
+.hero .hero-signup:hover { background: var(--wheat); color: var(--maroon-dark); }
+@media (max-width: 480px) { .hero .hero-signup { margin: .7rem 0 0; } }

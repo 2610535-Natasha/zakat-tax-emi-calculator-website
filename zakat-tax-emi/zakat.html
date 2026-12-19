@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zakat Calculator</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/zakat.css">
+</head>
+<body class="zakat-page">
+
+  <!-- ===== NAVIGATION BAR (same on every page) ===== -->
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="index.html" class="logo">Zakat<span>,</span>Tax<span>,</span>EMI</a>
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-icon" aria-label="Open menu">&#9776;</label>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="zakat.html" class="active">Zakat</a></li>
+        <li><a href="tax.html">Income Tax</a></li>
+        <li><a href="emi.html">Loan EMI</a></li>
+        <li><a href="signup.html">Sign Up</a></li>
+        <li><a href="login.html">Log In</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-title">
+      <div class="container">
+        <h1>Zakat Calculator</h1>
+        <p>Choose what you own, then enter its value in Rupees.</p>
+      </div>
+    </section>
+    <div class="container">
+      <form id="zakatForm" class="card">
+        <p class="step">1. What do you want to calculate zakat on?</p>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="cashCheck"><span>Cash</span></label>
+          <label class="chip"><input type="checkbox" id="goldCheck"><span>Gold</span></label>
+          <label class="chip"><input type="checkbox" id="silverCheck"><span>Silver</span></label>
+          <label class="chip"><input type="checkbox" id="savingsCheck"><span>Savings</span></label>
+          <label class="chip"><input type="checkbox" id="debtsCheck"><span>Debts to subtract</span></label>
+        </div>
+
+        <div id="inputs" class="hidden">
+          <p class="step">2. Enter the value</p>
+          <div class="boxes">
+            <div id="cashBox" class="box hidden">
+              <label for="cash">Cash in hand (Rs)</label>
+              <input type="text" id="cash" placeholder="e.g. 100,000">
+              <p class="error" id="cashError"></p>
+            </div>
+            <div id="goldBox" class="box hidden">
+              <label for="gold">Value of your gold (Rs)</label>
+              <input type="text" id="gold" placeholder="e.g. 400,000">
+              <p class="error" id="goldError"></p>
+            </div>
+            <div id="silverBox" class="box hidden">
+              <label for="silver">Value of your silver (Rs)</label>
+              <input type="text" id="silver" placeholder="e.g. 50,000">
+              <p class="error" id="silverError"></p>
+            </div>
+            <div id="savingsBox" class="box hidden">
+              <label for="savings">Savings in bank (Rs)</label>
+              <input type="text" id="savings" placeholder="e.g. 300,000">
+              <p class="error" id="savingsError"></p>
+            </div>
+            <div id="debtsBox" class="box hidden">
+              <label for="debts">Debts you must pay (Rs)</label>
+              <input type="text" id="debts" placeholder="e.g. 50,000">
+              <p class="error" id="debtsError"></p>
+            </div>
+          </div>
+        </div>
+
+        <p id="alertBox" class="alert hidden"></p>
+
+        <div class="buttons">
+          <button type="submit" class="btn">Calculate Zakat</button>
+          <button type="button" class="btn secondary" id="clearBtn">Clear</button>
+        </div>
+      </form>
+
+      <div id="resultBox" class="card hidden">
+        <h3>Your Result</h3>
+        <div class="stats">
+          <div class="stat main">
+            <div class="label">Zakat to pay (approx.)</div>
+            <div class="value" id="zakatText"></div>
+          </div>
+          <div class="stat">
+            <div class="label" id="wealthLabel">Your wealth</div>
+            <div class="value" id="wealthText"></div>
+          </div>
+          <div class="stat">
+            <div class="label">Nisab</div>
+            <div class="value" id="nisabText"></div>
+          </div>
+        </div>
+        <p id="verdict" class="verdict"></p>
+      </div>
+
+      <p class="nisab-strip">
+        <strong>Nisab:</strong> <span id="stripNisab"></span>
+        | <strong>Date:</strong> <span id="stripDate"></span>
+        | <em>Results are estimates only.</em>
+      </p>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Zakat, Tax, EMI &copy; 2026 | CS181L - Application of ICTs Lab (BSDS - F26)</p>
+      <p>Made by Maheen Fatima, Natasha Anees, Ayesha Hashim and Hamna</p>
+      <p class="small">Results are estimates only. No personal data is saved on this website.</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/zakat.js"></script>
+  <script>
+    document.getElementById("stripNisab").textContent = "Rs " + CONFIG.nisab.value.toLocaleString("en-US");
+    document.getElementById("stripDate").textContent = CONFIG.nisab.date;
+  </script>
+</body>
+</html>

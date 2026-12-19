@@ -1,0 +1,23 @@
+/* tax.css - Income Tax page only (Member 3). Colours come from style.css */
+.tax-page .container { max-width: 700px; margin-top: 2rem; }
+
+.tax-card {
+  background: var(--cream); border: 1px solid var(--border); border-top: 5px solid var(--maroon);
+  border-radius: var(--radius); padding: 24px; margin-bottom: 24px;
+  box-shadow: 0 3px 8px rgba(92,0,24,.08);
+}
+.tax-card h2 { color: var(--maroon); text-align: center; margin-bottom: 14px; font-size: 1.4rem; }
+.tax-card label { display: block; font-weight: bold; color: var(--maroon-dark); margin: 14px 0 6px; }
+.tax-card input {
+  width: 100%; padding: 12px; border: 1px solid var(--tan); border-radius: 6px;
+  font-size: 15px; background: #fff;
+}
+.tax-card input:focus { outline: none; border-color: var(--maroon); box-shadow: 0 0 5px rgba(128,0,32,.25); }
+.tax-card button { width: 100%; margin-top: 18px; }
+
+.result {
+  margin-top: 18px; padding: 15px; background: var(--wheat); border-left: 4px solid var(--maroon);
+  border-radius: 5px; color: var(--maroon-dark); line-height: 1.7;
+}
+.hint { margin-top: 12px; font-size: 0.9rem; color: var(--brown); }
+.tax-card canvas { width: 100%; max-height: 350px; margin-top: 20px; }

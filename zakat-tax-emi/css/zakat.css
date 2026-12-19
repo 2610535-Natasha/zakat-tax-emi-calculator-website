@@ -1,0 +1,51 @@
+/* zakat.css - Zakat page only (Member 2). Colours come from style.css */
+.zakat-page .container { max-width: 800px; margin-top: 2rem; }
+
+.zakat-page .card {
+  background: var(--cream); border: 2px solid var(--maroon); border-radius: var(--radius);
+  padding: 24px; margin-bottom: 20px;
+}
+.zakat-page .card h3 { color: var(--maroon); margin-bottom: 12px; }
+.zakat-page .step { font-weight: 700; color: var(--maroon-dark); margin: 6px 0 10px; }
+
+.zakat-page form label { display: inline-block; margin: 6px 14px 6px 0; }
+
+/* choice chips */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.chip { margin: 0 !important; cursor: pointer; }
+.chip input { display: none; }
+.chip span {
+  display: inline-block; padding: 8px 16px; border: 1px solid var(--tan); border-radius: 20px;
+  background: #fff; transition: .2s;
+}
+.chip input:checked + span { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+
+.boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.box label { display: block; margin: 0 0 4px; font-weight: 600; color: var(--maroon-dark); }
+
+.zakat-page input[type="text"] {
+  display: block; width: 100%; padding: 9px; border: 1px solid var(--tan);
+  border-radius: 5px; font-size: 16px; background: #fff;
+}
+.zakat-page input[type="text"]:focus { outline: 2px solid var(--maroon); border-color: var(--maroon); }
+.zakat-page input.invalid { border-color: var(--error) !important; }
+.error { color: var(--error); font-size: 0.9rem; min-height: 1.2em; }
+.alert { color: var(--error); font-weight: 600; margin-top: 10px; }
+
+.buttons { display: flex; gap: 10px; margin-top: 16px; }
+.btn.secondary { background: transparent; color: var(--maroon); }
+.btn.secondary:hover { background: var(--wheat); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.stat { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; }
+.stat.main { background: var(--maroon); color: #fff; }
+.stat .label { font-size: 0.9rem; opacity: 0.9; }
+.stat .value { font-size: 1.4rem; font-weight: 700; }
+.verdict { font-weight: 600; }
+.verdict.good { color: #1e7a3c; }
+.verdict.warn { color: var(--brown); }
+
+.nisab-strip {
+  margin-top: 10px; padding: 12px 18px; background: var(--antique);
+  border-left: 6px solid var(--maroon); border-radius: 6px; color: var(--brown); text-align: center;
+}

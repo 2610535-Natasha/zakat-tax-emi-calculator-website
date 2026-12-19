@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan EMI Calculator</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/emi.css">
+</head>
+<body class="emi-page">
+
+  <!-- ===== NAVIGATION BAR (same on every page) ===== -->
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="index.html" class="logo">Zakat<span>,</span>Tax<span>,</span>EMI</a>
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-icon" aria-label="Open menu">&#9776;</label>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="zakat.html">Zakat</a></li>
+        <li><a href="tax.html">Income Tax</a></li>
+        <li><a href="emi.html" class="active">Loan EMI</a></li>
+        <li><a href="signup.html">Sign Up</a></li>
+        <li><a href="login.html">Log In</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-title">
+      <div class="container">
+        <h1>Loan EMI Calculator</h1>
+        <p>Calculate your monthly loan instalment easily.</p>
+      </div>
+    </section>
+    <div class="container">
+      <div class="emi-card">
+        <h2>Enter Loan Details</h2>
+        <form id="emiForm">
+          <label for="loanAmount">Loan Amount (PKR)</label>
+          <input type="number" id="loanAmount" placeholder="Enter loan amount">
+          <label for="interestRate">Annual Interest Rate (%)</label>
+          <input type="number" id="interestRate" placeholder="Enter interest rate" step="any">
+          <label for="loanMonths">Loan Duration (Months)</label>
+          <input type="number" id="loanMonths" placeholder="Enter months">
+          <button type="submit" class="btn">Calculate EMI</button>
+        </form>
+        <p id="emiMessage"></p>
+      </div>
+
+      <div class="emi-results">
+        <h2>Loan Summary</h2>
+        <p>Monthly EMI: <span id="monthlyEMI">PKR 0</span></p>
+        <p>Total Payment: <span id="totalPayment">PKR 0</span></p>
+        <p>Total Interest: <span id="totalInterest">PKR 0</span></p>
+      </div>
+
+      <div class="emi-table-section">
+        <h2>Amortisation Table</h2>
+        <button type="button" id="downloadCSV" class="btn">Download EMI Table (CSV)</button>
+        <div class="emi-table-wrapper">
+          <table id="amortisation-table">
+            <thead>
+              <tr>
+                <th>Month</th><th>Monthly Payment</th><th>Principal</th><th>Interest</th><th>Remaining Balance</th>
+              </tr>
+            </thead>
+            <tbody id="emiTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Zakat, Tax, EMI &copy; 2026 | CS181L - Application of ICTs Lab (BSDS - F26)</p>
+      <p>Made by Maheen Fatima, Natasha Anees, Ayesha Hashim and Hamna</p>
+      <p class="small">Results are estimates only. No personal data is saved on this website.</p>
+    </div>
+  </footer>
+
+  <script src="js/emi.js"></script>
+</body>
+</html>
